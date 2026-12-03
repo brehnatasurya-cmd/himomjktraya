@@ -1,0 +1,307 @@
+/* Arah visual Nusantara: navy HIMO sebagai panggung, gading sebagai kertas, dan emas tembaga untuk detail wayang-kerajaan. */
+.lomba-skip {
+  position: fixed;
+  z-index: 1100;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  padding: 12px 16px;
+  transform: translateY(-150%);
+  background: #fff;
+  color: var(--navy);
+  border: 2px solid var(--sky);
+  border-radius: var(--r-sm);
+  font-weight: 700;
+}
+
+.lomba-skip:focus { transform: translateY(0); }
+
+.lomba-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(130px, 16vw, 190px) 0 74px;
+  background: #0b1f3a;
+  color: #fff;
+}
+
+.lomba-hero::before,
+.lomba-hero::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.lomba-hero::before {
+  inset: 20px;
+  border: 1px solid rgba(221, 181, 105, 0.32);
+}
+
+.lomba-hero::after {
+  inset: 28px;
+  border: 1px solid rgba(221, 181, 105, 0.14);
+}
+
+.lomba-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 96px);
+}
+
+.lomba-hero__copy { max-width: 640px; }
+
+.lomba-hero__eyebrow,
+.lomba-section-kicker {
+  margin-bottom: 18px;
+  color: #e4c27e;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lomba-hero h1 {
+  margin-bottom: 18px;
+  color: #fff;
+  font-size: clamp(3rem, 7vw, 5.8rem);
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+}
+
+.lomba-hero h1 span {
+  display: block;
+  color: #e4c27e;
+}
+
+.lomba-hero__desc {
+  max-width: 34ch;
+  margin-bottom: 16px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(1.08rem, 2vw, 1.3rem);
+  line-height: 1.65;
+}
+
+.lomba-hero__note {
+  max-width: 44ch;
+  margin: 0;
+  color: #d1dae5;
+  font-size: 0.9rem;
+}
+
+.lomba-stage {
+  position: relative;
+  width: min(100%, 480px);
+  justify-self: end;
+  padding: 12px;
+}
+
+.lomba-stage::before {
+  position: absolute;
+  inset: 6% 8% 7%;
+  content: "";
+  border: 1px solid rgba(228, 194, 126, 0.5);
+  clip-path: polygon(50% 0, 100% 17%, 100% 100%, 0 100%, 0 17%);
+}
+
+.lomba-stage__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.stage-gate,
+.stage-arch,
+.stage-line,
+.stage-gunungan,
+.stage-detail {
+  fill: none;
+  stroke: #e4c27e;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stage-gate { stroke-width: 3; opacity: 0.48; }
+.stage-arch { stroke-width: 4; }
+.stage-line { stroke-width: 2; opacity: 0.72; }
+.stage-gunungan { stroke-width: 3; opacity: 0.35; }
+.stage-detail { stroke-width: 2; opacity: 0.68; }
+
+.stage-figure__arm-outline {
+  fill: none;
+  stroke: #e4c27e;
+  stroke-width: 20;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stage-figure__arm {
+  fill: none;
+  stroke: #b85b3e;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stage-figure__crown,
+.stage-figure__body,
+.stage-mace__head {
+  fill: #b85b3e;
+  stroke: #e4c27e;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.stage-figure__face {
+  fill: #e4c27e;
+  stroke: #0b1f3a;
+  stroke-width: 2;
+}
+
+.stage-figure__detail,
+.stage-figure__face-line,
+.stage-mace__detail {
+  fill: none;
+  stroke: #f7f2e8;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stage-mace {
+  fill: none;
+  stroke: #e4c27e;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.stage-figure__hand {
+  fill: #e4c27e;
+  stroke: #b85b3e;
+  stroke-width: 3;
+}
+
+.lomba-stage__caption {
+  display: block;
+  margin-top: -12px;
+  color: #e4c27e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.lomba-hero__rule {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 5px;
+  background: #b85b3e;
+}
+
+.lomba-resources {
+  padding: clamp(64px, 9vw, 112px) 0;
+  background: #f7f2e8;
+}
+
+.lomba-resources__inner {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.72fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: clamp(36px, 8vw, 104px);
+}
+
+.lomba-resources__intro { max-width: 370px; }
+
+.lomba-section-kicker {
+  margin-bottom: 12px;
+  color: #8d542c;
+  letter-spacing: 0.08em;
+}
+
+.lomba-resources h2 {
+  margin-bottom: 16px;
+  color: var(--navy);
+  font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+  line-height: 1.12;
+}
+
+.lomba-resources__intro > p:last-child {
+  color: #40546b;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.resource-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #cfc3ad;
+}
+
+.resource-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 110px;
+  padding: 20px 4px;
+  border-bottom: 1px solid #cfc3ad;
+}
+
+.resource-item__icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  color: #fff;
+  background: var(--navy);
+  border-radius: 50%;
+  font-size: 1rem;
+}
+
+.resource-item__copy h3 {
+  margin: 0 0 5px;
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+
+.resource-item__copy p {
+  margin: 0;
+  color: #40546b;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.resource-item__status {
+  max-width: 150px;
+  color: #704322;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: right;
+}
+
+@media (max-width: 800px) {
+  .lomba-hero { padding-top: 126px; }
+  .lomba-hero__inner { grid-template-columns: 1fr; gap: 30px; }
+  .lomba-stage { width: min(72%, 360px); justify-self: center; }
+  .lomba-stage__caption { margin-top: -4px; }
+  .lomba-resources__inner { grid-template-columns: 1fr; gap: 28px; }
+  .lomba-resources__intro { max-width: 540px; }
+}
+
+@media (max-width: 540px) {
+  .lomba-hero { padding: 112px 0 48px; }
+  .lomba-hero::before { inset: 12px; }
+  .lomba-hero::after { inset: 18px; }
+  .lomba-hero h1 { font-size: clamp(2.8rem, 15vw, 4rem); }
+  .lomba-stage { width: min(100%, 320px); }
+  .lomba-resources { padding: 56px 0; }
+  .resource-item { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; padding: 18px 0; }
+  .resource-item__icon { width: 40px; height: 40px; }
+  .resource-item__status { grid-column: 2; max-width: none; text-align: left; }
+}
+.lomba-hero {
+/* Arah visual Nusantara: navy HIMO sebagai panggung, gading sebagai kertas, dan emas tembaga untuk detail wayang-kerajaan. */
+.lomba-hero {
