@@ -87,9 +87,10 @@
     }
 
     /* News grid */
+    /* Two columns keep the new lomba card balanced with the three activity posts. */
     #news-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
 
@@ -189,11 +190,29 @@
             <button class="filter-btn" data-filter="koordinasi" type="button">Koordinasi</button>
             <button class="filter-btn" data-filter="sosial" type="button">Sosial</button>
             <button class="filter-btn" data-filter="lingkungan" type="button">Lingkungan</button>
+            <button class="filter-btn" data-filter="lomba" type="button">Lomba</button>
           </div>
         </div>
 
         <!-- News grid — live region for accessibility -->
         <div id="news-grid" aria-live="polite" aria-label="Daftar informasi">
+
+          <article class="news-card" data-category="lomba" data-title="lomba nusantara majapahit" data-aos="fade-up" data-aos-delay="0">
+            <!-- TODO: Ganti placeholder ini dengan foto thumbnail pilihan HIMO. -->
+            <div class="news-card__img majapahit-thumbnail majapahit-thumbnail--card" role="img" aria-label="Tempat foto thumbnail lomba Majapahit">
+              <i class="fa-regular fa-image" aria-hidden="true"></i>
+              <span>Foto thumbnail lomba ditambahkan di sini</span>
+            </div>
+            <div class="news-card__body">
+              <div class="news-card__meta"><span class="news-card__category">Lomba</span></div>
+              <h2 class="news-card__title">Lomba Nusantara bertema Majapahit</h2>
+              <p class="news-card__excerpt">HIMO Mojokerto Raya menghadirkan lomba bernuansa pewayangan dan kerajaan. Buka halaman lomba untuk melihat panduan, pendaftaran, dan twibbon.</p>
+              <a href="lomba.html" class="news-card__link">
+                Lihat info lomba
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
 
           <article class="news-card" data-category="koordinasi" data-title="rapat koordinasi" data-aos="fade-up" data-aos-delay="0">
             <img src="Rakoor.png" alt="Rapat Koordinasi HIMO Mojokerto Raya 2026" class="news-card__img" width="800" height="450" loading="lazy" />
