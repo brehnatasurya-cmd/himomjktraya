@@ -214,6 +214,15 @@
   text-align: right;
 }
 
+a.field-item__status {
+  color: #174a7e;
+  text-decoration: underline;
+  text-decoration-color: rgba(23, 74, 126, 0.45);
+  text-underline-offset: 4px;
+}
+
+a.field-item__status:hover { color: var(--navy); }
+
 @media (max-width: 800px) {
   .daftar-hero { padding-top: 126px; }
   .daftar-hero__inner { grid-template-columns: 1fr; gap: 26px; }
