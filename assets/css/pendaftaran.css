@@ -1,0 +1,234 @@
+/* Arah visual: bingkai gapura dan motif gunungan meneruskan ilustrasi wayang di halaman lomba. */
+.daftar-skip {
+  position: fixed;
+  z-index: 1100;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  padding: 12px 16px;
+  transform: translateY(-150%);
+  background: #fff;
+  color: var(--navy);
+  border: 2px solid var(--sky);
+  border-radius: var(--r-sm);
+  font-weight: 700;
+}
+
+.daftar-skip:focus { transform: translateY(0); }
+
+.daftar-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(130px, 16vw, 190px) 0 70px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.daftar-hero::before,
+.daftar-hero::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.daftar-hero::before {
+  inset: 20px;
+  border: 1px solid rgba(228, 194, 126, 0.32);
+}
+
+.daftar-hero::after {
+  inset: 28px;
+  border: 1px solid rgba(228, 194, 126, 0.14);
+}
+
+.daftar-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.58fr);
+  align-items: center;
+  gap: clamp(36px, 8vw, 100px);
+}
+
+.daftar-hero__copy { max-width: 660px; }
+
+.daftar-hero__eyebrow,
+.daftar-section-kicker {
+  margin-bottom: 16px;
+  color: #e4c27e;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.daftar-hero h1 {
+  margin-bottom: 18px;
+  color: #fff;
+  font-size: clamp(2.8rem, 6.5vw, 5.3rem);
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.daftar-hero h1 span { color: #e4c27e; }
+
+.daftar-hero__desc {
+  max-width: 48ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.daftar-hero__ornament {
+  justify-self: end;
+  width: min(100%, 280px);
+  padding: 12px;
+  color: #e4c27e;
+  text-align: center;
+}
+
+.daftar-hero__ornament svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: #e4c27e;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.daftar-hero__ornament .daftar-hero__ornament-mark {
+  stroke: #b85b3e;
+  stroke-width: 3;
+}
+
+.daftar-hero__ornament span {
+  display: block;
+  margin-top: 2px;
+  color: #e4c27e;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.daftar-hero__rule {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 5px;
+  background: #b85b3e;
+}
+
+.daftar-fields {
+  padding: clamp(64px, 9vw, 112px) 0;
+  background: #f7f2e8;
+}
+
+.daftar-fields__inner {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.72fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: clamp(36px, 8vw, 104px);
+}
+
+.daftar-fields__intro { max-width: 380px; }
+
+.daftar-section-kicker {
+  margin-bottom: 12px;
+  color: #704322;
+  letter-spacing: 0.08em;
+}
+
+.daftar-fields h2 {
+  margin-bottom: 16px;
+  color: var(--navy);
+  font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+  line-height: 1.12;
+}
+
+.daftar-fields__intro > p:not(.daftar-section-kicker) {
+  margin-bottom: 24px;
+  color: #354b62;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.daftar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #174a7e;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(23, 74, 126, 0.4);
+  text-underline-offset: 4px;
+}
+
+.daftar-back:hover { color: var(--navy); }
+
+.field-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #cfc3ad;
+  counter-reset: none;
+}
+
+.field-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 116px;
+  padding: 20px 4px;
+  border-bottom: 1px solid #cfc3ad;
+}
+
+.field-item__number {
+  color: #8d542c;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.field-item__copy h3 {
+  margin: 0 0 5px;
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+
+.field-item__copy p {
+  margin: 0;
+  color: #354b62;
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+
+.field-item__status {
+  max-width: 148px;
+  color: #704322;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: right;
+}
+
+@media (max-width: 800px) {
+  .daftar-hero { padding-top: 126px; }
+  .daftar-hero__inner { grid-template-columns: 1fr; gap: 26px; }
+  .daftar-hero__ornament { width: min(56%, 230px); justify-self: center; }
+  .daftar-fields__inner { grid-template-columns: 1fr; gap: 30px; }
+  .daftar-fields__intro { max-width: 560px; }
+}
+
+@media (max-width: 540px) {
+  .daftar-hero { padding: 112px 0 48px; }
+  .daftar-hero::before { inset: 12px; }
+  .daftar-hero::after { inset: 18px; }
+  .daftar-hero h1 { font-size: clamp(2.55rem, 13vw, 3.7rem); }
+  .daftar-hero__ornament { width: min(68%, 220px); }
+  .daftar-fields { padding: 56px 0; }
+  .field-item { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 18px 0; }
+  .field-item__status { grid-column: 2; max-width: none; text-align: left; }
+}
