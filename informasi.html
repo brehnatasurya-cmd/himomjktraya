@@ -292,12 +292,12 @@
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
   <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/cms-sync.js" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       if (window.AOS) AOS.init({ duration: 800, easing: 'ease-out-quart', once: true, offset: 70, disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches });
 
       // ---- Filter & Search ----
-      const cards = document.querySelectorAll('#news-grid .news-card');
       const emptyState = document.getElementById('empty-state');
       const searchInput = document.getElementById('search-input');
       const filterBtns = document.querySelectorAll('.filter-btn');
@@ -307,7 +307,7 @@
         const query = searchInput.value.trim().toLowerCase();
         let visible = 0;
 
-        cards.forEach(function (card) {
+        document.querySelectorAll('#news-grid .news-card').forEach(function (card) {
           const category = card.getAttribute('data-category') || '';
           const title = card.getAttribute('data-title') || '';
           const matchesFilter = activeFilter === 'semua' || category === activeFilter;
@@ -335,6 +335,7 @@
       });
 
       searchInput.addEventListener('input', applyFilters);
+      document.addEventListener('cms:news-loaded', applyFilters);
     });
   </script>
 </body>

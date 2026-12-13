@@ -600,7 +600,7 @@
          Photo: existing org photo with navy overlay
          Headline: organizational identity, not marketing slogan
          ========================================================== -->
-    <section class="hero" aria-label="Selamat datang di HIMO Mojokerto Raya">
+    <section class="hero" data-hero-background aria-label="Selamat datang di HIMO Mojokerto Raya">
       <div class="container">
         <div class="hero-content" data-aos="fade-up" data-aos-duration="900">
           <span class="hero-pretitle">Himpunan Musyawarah OSIS • Periode 2026/2027</span>
@@ -709,19 +709,19 @@
           <h2 id="stats-heading" class="sr-only">Data Organisasi HIMO</h2>
           <div class="stats-grid">
             <div class="stat-item" data-aos="fade-up" data-aos-delay="0">
-              <div class="stat-number" data-countup="48" aria-label="48 anggota aktif">48</div>
+              <div class="stat-number" data-countup="48" data-stat-setting="stat_members" aria-label="48 anggota aktif">48</div>
               <p class="stat-label">Anggota Aktif</p>
             </div>
             <div class="stat-item" data-aos="fade-up" data-aos-delay="80">
-              <div class="stat-number" data-countup="7" aria-label="7 departemen">7</div>
+              <div class="stat-number" data-countup="7" data-stat-setting="stat_departments" aria-label="7 departemen">7</div>
               <p class="stat-label">Departemen</p>
             </div>
             <div class="stat-item" data-aos="fade-up" data-aos-delay="160">
-              <div class="stat-number" data-countup="21" aria-label="21 program tahunan">21</div>
+              <div class="stat-number" data-countup="21" data-stat-setting="stat_programs" aria-label="21 program tahunan">21</div>
               <p class="stat-label">Program Tahunan</p>
             </div>
             <div class="stat-item" data-aos="fade-up" data-aos-delay="240">
-              <div class="stat-number" aria-label="Periode 2026 hingga 2027">2026<span style="font-size:0.6em;opacity:0.7">/27</span></div>
+              <div class="stat-number" data-setting="period_active" aria-label="Periode aktif">2026/2027</div>
               <p class="stat-label">Periode Aktif</p>
             </div>
           </div>
@@ -1054,6 +1054,7 @@
        ============================================================ -->
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
   <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/cms-sync.js" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       if (window.AOS) {
