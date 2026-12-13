@@ -33,6 +33,15 @@ Panduan ini ditujukan bagi pengurus dan administrator teknis HIMO Mojokerto Raya
 3. Klik tab **Import**.
 4. Pilih file `database/schema.sql` dari repositori proyek ini, lalu klik **Go** / **Kirim**.
 5. Setelah berhasil, klik tab **Import** kembali dan pilih file `database/seed.sql` untuk memasukkan data awal.
+6. Buat tabel rate limit berikut saat menyiapkan database:
+   ```sql
+   CREATE TABLE login_rate_limits (
+     ip_address VARCHAR(45) NOT NULL PRIMARY KEY,
+     attempts TINYINT UNSIGNED NOT NULL DEFAULT 0,
+     window_started_at INT UNSIGNED NOT NULL,
+     locked_until INT UNSIGNED NOT NULL DEFAULT 0
+   ) ENGINE=InnoDB;
+   ```
 
 ### Langkah 3: Unggah Berkas Web ke `public_html`
 1. Buka **File Manager** di cPanel, masuk ke folder `public_html`.

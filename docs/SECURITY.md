@@ -21,8 +21,8 @@ Setiap sesi web dimulai dengan konfigurasi `session_set_cookie_params()` yang ke
 - Regenerasi ID Sesi: Dilakukan pemanggilan `session_regenerate_id(true)` setiap kali pengguna berhasil login untuk mencegah serangan Session Fixation.
 
 ### C. Mitigasi Brute Force & Rate Limiting
-- Sistem membatasi percobaan login maksimal **5 kali per 15 menit per alamat IP**.
-- Jika ambang batas terlampaui, alamat IP tersebut akan terkunci secara sementara dan menerima kode status HTTP `429 Too Many Requests`.
+- Sistem mencatat percobaan login gagal di tabel database `login_rate_limits`, dibagi berdasarkan alamat IP koneksi langsung, sehingga hitungan tidak hilang saat sesi berganti. Tabel dibuat oleh migrasi/deployment, bukan oleh permintaan web.
+- Setelah **5 percobaan gagal dalam 15 menit**, IP dikunci sementara dan menerima kode status HTTP `429 Too Many Requests`. `X-Forwarded-For` tidak dipercaya kecuali kelak diterapkan pemrosesan proxy tepercaya.
 
 ---
 
@@ -38,7 +38,7 @@ Setiap sesi web dimulai dengan konfigurasi `session_set_cookie_params()` yang ke
 - Content-Security-Policy (CSP) diterapkan pada HTTP header untuk membatasi domain eksekusi skrip dan pemuatan font/gambar eksternal.
 
 ### C. Cross-Site Request Forgery (CSRF)
-- Setiap formulir atau permintaan yang memodifikasi status server (POST) wajib menyertakan token kriptografis acak `csrf_token` sepanjang 32 byte (`bin2hex(random_bytes(32))`).
+- Setiap permintaan yang memodifikasi status server wajib memakai POST dan menyertakan token kriptografis acak `csrf_token` sepanjang 32 byte (`bin2hex(random_bytes(32))`). Logout admin/API memvalidasi token CSRF.
 - Token divalidasi menggunakan fungsi waktu-konstan `hash_equals()`.
 
 ---
@@ -56,7 +56,7 @@ Unggahan foto profil pengurus, gambar berita, logo, dan hero landing page dilind
 
 ## 4. Konfigurasi HTTP Security Headers
 
-Dikonfigurasi melalui berkas `.htaccess` di akar proyek:
+Dikonfigurasi melalui berkas `.htaccess` di akar proyek. Pastikan Apache mengaktifkan `mod_headers` dan mengizinkan `AllowOverride` untuk konfigurasi header; pada Nginx header harus dipasang di konfigurasi server. CSP masih mengizinkan skrip inline karena halaman proyek memuat skrip dan event handler inline; hilangkan inline script/handler sebelum menghapus izin tersebut.
 
 | Header | Nilai | Tujuan Keamanan |
 |---|---|---|

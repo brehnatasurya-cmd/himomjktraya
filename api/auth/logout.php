@@ -8,6 +8,12 @@ require_once __DIR__ . '/../helpers/auth.php';
 
 initSecureSession();
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    jsonResponse(false, 'Metode permintaan tidak diizinkan. Gunakan POST.', null, 405);
+}
+
+verifyCsrfToken();
+
 if (!empty($_SESSION['user_id'])) {
     logActivity('logout', "Pengguna {$_SESSION['user_email']} keluar dari sistem.");
 }
@@ -29,6 +35,5 @@ if (ini_get("session.use_cookies")) {
 
 session_destroy();
 
-jsonResponse(true, 'Sesi berhasil diakhiri.', [
-    'redirect' => '../admin/login.php'
-]);
+header('Location: ../../admin/login.php', true, 303);
+exit;

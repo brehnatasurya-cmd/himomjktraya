@@ -8,6 +8,7 @@
 SET FOREIGN_KEY_CHECKS = 0;
 
 DROP TABLE IF EXISTS `activity_logs`;
+DROP TABLE IF EXISTS `login_rate_limits`;
 DROP TABLE IF EXISTS `site_settings`;
 DROP TABLE IF EXISTS `contacts`;
 DROP TABLE IF EXISTS `news_images`;
@@ -20,6 +21,13 @@ DROP TABLE IF EXISTS `users`;
 DROP TABLE IF EXISTS `roles`;
 
 SET FOREIGN_KEY_CHECKS = 1;
+
+CREATE TABLE `login_rate_limits` (
+  `ip_address` VARCHAR(45) NOT NULL PRIMARY KEY,
+  `attempts` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  `window_started_at` INT UNSIGNED NOT NULL,
+  `locked_until` INT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------------------
 -- 1. ROLES TABLE (RBAC)

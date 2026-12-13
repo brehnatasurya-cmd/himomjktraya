@@ -3,6 +3,14 @@ require_once __DIR__ . '/../api/helpers/auth.php';
 
 initSecureSession();
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    header('Allow: POST');
+    exit;
+}
+
+verifyCsrfToken($_POST['csrf_token'] ?? '');
+
 if (!empty($_SESSION['user_id'])) {
     logActivity('logout', "Pengguna {$_SESSION['user_email']} keluar dari admin dashboard.");
 }

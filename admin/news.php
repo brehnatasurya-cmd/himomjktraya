@@ -95,7 +95,7 @@ try {
                 <button class="btn-admin btn-admin-outline btn-admin-sm" onclick='editNews(<?php echo json_encode($item, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>)'>
                   <i class="fas fa-pencil-alt"></i> Edit
                 </button>
-                <button class="btn-admin btn-admin-danger btn-admin-sm" onclick="deleteNews(<?php echo $item['id']; ?>, '<?php echo addslashes($item['title']); ?>')">
+                <button class="btn-admin btn-admin-danger btn-admin-sm" onclick='deleteNews(<?php echo (int)$item['id']; ?>, <?php echo json_encode($item['title'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>)'>
                   <i class="fas fa-trash"></i>
                 </button>
               </td>

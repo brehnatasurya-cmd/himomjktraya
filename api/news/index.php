@@ -7,6 +7,9 @@
 
 require_once __DIR__ . '/../helpers/response.php';
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../helpers/auth.php';
+
+initSecureSession();
 
 try {
     $db = getDB();
@@ -18,7 +21,11 @@ try {
     $categoryId = filter_input(INPUT_GET, 'category_id', FILTER_VALIDATE_INT);
     $categorySlug = filter_input(INPUT_GET, 'category', FILTER_SANITIZE_SPECIAL_CHARS);
     $search = trim($_GET['search'] ?? '');
-    $status = $_GET['status'] ?? 'published'; // default published for public
+    $isAdmin = !empty($_SESSION['user_id']);
+    $status = $_GET['status'] ?? 'published';
+    if (!$isAdmin || !in_array($status, ['published', 'draft', 'archived', 'all'], true)) {
+        $status = 'published';
+    }
 
     $where = [];
     $params = [];

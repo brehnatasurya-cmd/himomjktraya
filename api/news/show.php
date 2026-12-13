@@ -7,6 +7,10 @@
 
 require_once __DIR__ . '/../helpers/response.php';
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../helpers/auth.php';
+
+initSecureSession();
+$isAdmin = !empty($_SESSION['user_id']);
 
 $slug = trim($_GET['slug'] ?? '');
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -24,7 +28,7 @@ try {
             FROM news n
             JOIN news_categories c ON n.category_id = c.id
             LEFT JOIN users u ON n.author_id = u.id
-            WHERE n.id = ?
+            WHERE n.id = ?" . ($isAdmin ? '' : " AND n.status = 'published'") . "
             LIMIT 1
         ");
         $stmt->execute([$id]);
@@ -34,7 +38,7 @@ try {
             FROM news n
             JOIN news_categories c ON n.category_id = c.id
             LEFT JOIN users u ON n.author_id = u.id
-            WHERE n.slug = ?
+            WHERE n.slug = ?" . ($isAdmin ? '' : " AND n.status = 'published'") . "
             LIMIT 1
         ");
         $stmt->execute([$slug]);

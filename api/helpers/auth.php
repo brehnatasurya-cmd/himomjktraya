@@ -45,48 +45,88 @@ function verifyCsrfToken($token = null) {
 }
 
 function getClientIp() {
-    if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
-        return $_SERVER['HTTP_CLIENT_IP'];
-    } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-        $ips = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);
-        return trim($ips[0]);
-    }
     return $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 }
 
 function checkRateLimit($action = 'login', $maxAttempts = 5, $decayMinutes = 15) {
-    initSecureSession();
+    if ($action !== 'login') {
+        return;
+    }
+
     $ip = getClientIp();
-    $key = "rate_limit_{$action}_{$ip}";
-
+    $windowSeconds = $decayMinutes * 60;
     $now = time();
-    $attempts = $_SESSION[$key] ?? ['count' => 0, 'first_attempt' => $now, 'locked_until' => 0];
+    try {
+        $db = getDB();
+    } catch (\Throwable $e) {
+        error_log('[Login Rate Limit Unavailable] ' . $e->getMessage());
+        return;
+    }
 
-    if ($attempts['locked_until'] > $now) {
-        $remaining = ceil(($attempts['locked_until'] - $now) / 60);
+    try {
+    $db->prepare('INSERT INTO login_rate_limits (ip_address, attempts, window_started_at, locked_until) VALUES (?, 0, ?, 0) ON DUPLICATE KEY UPDATE ip_address = VALUES(ip_address)')->execute([$ip, $now]);
+    $stmt = $db->prepare('SELECT attempts, window_started_at, locked_until FROM login_rate_limits WHERE ip_address = ?');
+    $stmt->execute([$ip]);
+    $limit = $stmt->fetch();
+
+    if ((int)$limit['locked_until'] > $now) {
+        $remaining = ceil(((int)$limit['locked_until'] - $now) / 60);
         jsonResponse(false, "Terlalu banyak percobaan. Akses dibatasi selama {$remaining} menit ke depan demi keamanan.", null, 429);
     }
 
-    if (($now - $attempts['first_attempt']) > ($decayMinutes * 60)) {
-        // Reset window
-        $attempts = ['count' => 1, 'first_attempt' => $now, 'locked_until' => 0];
-    } else {
-        $attempts['count']++;
-        if ($attempts['count'] > $maxAttempts) {
-            $attempts['locked_until'] = $now + ($decayMinutes * 60);
-            $_SESSION[$key] = $attempts;
-            jsonResponse(false, "Batas percobaan login terlampaui. Sistem terkunci selama {$decayMinutes} menit.", null, 429);
-        }
+    if (($now - (int)$limit['window_started_at']) >= $windowSeconds) {
+        $db->prepare('UPDATE login_rate_limits SET attempts = 0, window_started_at = ?, locked_until = 0 WHERE ip_address = ?')->execute([$now, $ip]);
+        return;
     }
 
-    $_SESSION[$key] = $attempts;
+    if ((int)$limit['attempts'] >= $maxAttempts) {
+        $lockedUntil = $now + $windowSeconds;
+        $db->prepare('UPDATE login_rate_limits SET locked_until = ? WHERE ip_address = ?')->execute([$lockedUntil, $ip]);
+        jsonResponse(false, "Batas percobaan login terlampaui. Sistem terkunci selama {$decayMinutes} menit.", null, 429);
+    }
+    } catch (\PDOException $e) {
+        error_log('[Login Rate Limit Unavailable] ' . $e->getMessage());
+    }
 }
 
 function resetRateLimit($action = 'login') {
-    initSecureSession();
+    if ($action === 'login') {
+        try {
+            getDB()->prepare('DELETE FROM login_rate_limits WHERE ip_address = ?')->execute([getClientIp()]);
+        } catch (\PDOException $e) {
+            error_log('[Login Rate Limit Reset Failed] ' . $e->getMessage());
+        }
+    }
+}
+
+function recordFailedLogin($maxAttempts = 5, $decayMinutes = 15) {
     $ip = getClientIp();
-    $key = "rate_limit_{$action}_{$ip}";
-    unset($_SESSION[$key]);
+    $now = time();
+    $windowSeconds = $decayMinutes * 60;
+    try {
+        $db = getDB();
+    } catch (\Throwable $e) {
+        error_log('[Login Rate Limit Unavailable] ' . $e->getMessage());
+        return;
+    }
+    $db->beginTransaction();
+    try {
+        $db->prepare('INSERT INTO login_rate_limits (ip_address, attempts, window_started_at, locked_until) VALUES (?, 0, ?, 0) ON DUPLICATE KEY UPDATE ip_address = VALUES(ip_address)')->execute([$ip, $now]);
+        $stmt = $db->prepare('SELECT attempts, window_started_at FROM login_rate_limits WHERE ip_address = ? FOR UPDATE');
+        $stmt->execute([$ip]);
+        $limit = $stmt->fetch();
+        if (!$limit || ($now - (int)$limit['window_started_at']) >= $windowSeconds) {
+            $db->prepare('UPDATE login_rate_limits SET attempts = 1, window_started_at = ?, locked_until = 0 WHERE ip_address = ?')->execute([$now, $ip]);
+        } else {
+            $attempts = (int)$limit['attempts'] + 1;
+            $lockedUntil = $attempts >= $maxAttempts ? $now + $windowSeconds : 0;
+            $db->prepare('UPDATE login_rate_limits SET attempts = ?, locked_until = ? WHERE ip_address = ?')->execute([$attempts, $lockedUntil, $ip]);
+        }
+        $db->commit();
+    } catch (\Throwable $e) {
+        $db->rollBack();
+        error_log('[Login Rate Limit Update Failed] ' . $e->getMessage());
+    }
 }
 
 function requireAuth() {

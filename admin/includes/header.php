@@ -86,9 +86,12 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         <span class="admin-user-name"><?php echo htmlspecialchars($userName, ENT_QUOTES, 'UTF-8'); ?></span>
         <span class="admin-user-role"><?php echo htmlspecialchars($userRole, ENT_QUOTES, 'UTF-8'); ?></span>
       </div>
-      <a href="logout.php" class="admin-logout-btn" title="Keluar">
+      <form action="logout.php" method="post" class="admin-logout-form" style="margin: 0;">
+        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>" />
+        <button type="submit" class="admin-logout-btn" title="Keluar" aria-label="Keluar">
         <i class="fas fa-sign-out-alt"></i>
-      </a>
+        </button>
+      </form>
     </div>
   </aside>
 

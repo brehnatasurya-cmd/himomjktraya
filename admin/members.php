@@ -92,7 +92,7 @@ try {
                 <button class="btn-admin btn-admin-outline btn-admin-sm" onclick='editMember(<?php echo json_encode($m, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>)'>
                   <i class="fas fa-pencil-alt"></i> Edit
                 </button>
-                <button class="btn-admin btn-admin-danger btn-admin-sm" onclick="deleteMember(<?php echo $m['id']; ?>, '<?php echo addslashes($m['name']); ?>')">
+                <button class="btn-admin btn-admin-danger btn-admin-sm" onclick='deleteMember(<?php echo (int)$m['id']; ?>, <?php echo json_encode($m['name'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>)'>
                   <i class="fas fa-trash"></i>
                 </button>
               </td>

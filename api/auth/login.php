@@ -42,17 +42,13 @@ try {
     $stmt->execute([$email]);
     $user = $stmt->fetch();
 
-    if (!$user) {
+    if (!$user || !password_verify($password, $user['password_hash'])) {
+        recordFailedLogin();
         jsonResponse(false, 'Kredensial email atau password tidak sesuai.', null, 401);
     }
 
     if (!$user['is_active']) {
         jsonResponse(false, 'Akun ini dinonaktifkan oleh administrator. Hubungi tim teknis.', null, 403);
-    }
-
-    // 4. Verify password with bcrypt
-    if (!password_verify($password, $user['password_hash'])) {
-        jsonResponse(false, 'Kredensial email atau password tidak sesuai.', null, 401);
     }
 
     // Check if password needs rehash (e.g. upgraded cost)
