@@ -12,44 +12,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
   <link rel="stylesheet" href="assets/css/style.css" />
-  <style>
-    .org-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 16px; }
-    .org-chart { min-width: 680px; display: flex; flex-direction: column; align-items: center; gap: 0; }
-    .org-connector { display: flex; justify-content: center; height: 28px; }
-    .org-connector::before { content: ''; width: 1px; height: 100%; background: var(--border); }
-    .org-row { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-    .org-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px 14px; border-radius: var(--r-md); transition: box-shadow var(--t-base), transform var(--t-base); }
-    .org-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .org-card--l1 { background: var(--navy); color: #fff; min-width: 220px; box-shadow: var(--shadow-md); }
-    .org-card--l2 { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--navy-mid); min-width: 170px; box-shadow: var(--shadow-sm); }
-    .org-card--l3 { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--sky); min-width: 170px; box-shadow: var(--shadow-xs); }
-    .org-card--l4 { background: var(--bg); border: 1px solid var(--border); min-width: 138px; box-shadow: var(--shadow-xs); }
-    .org-card__avatar { width: 60px; height: 60px; border-radius: 50%; background: rgba(11,31,58,0.08); display: grid; place-items: center; margin: 0 auto 10px; font-size: 1.3rem; color: var(--text-muted); }
-    .org-card--l1 .org-card__avatar { background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.6); }
-    .org-card__avatar--sm { width: 46px; height: 46px; font-size: 1rem; margin-bottom: 8px; }
-    .org-card__name { font-size: 0.8rem; font-weight: 600; font-style: italic; opacity: 0.55; margin-bottom: 3px; }
-    .org-card--l1 .org-card__name { color: rgba(255,255,255,0.7); }
-    .org-card__position { font-size: 0.82rem; font-weight: 700; color: var(--navy); line-height: 1.3; }
-    .org-card--l1 .org-card__position { color: #fff; font-size: 0.9rem; }
-
-    .dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
-    .dept-card { background: var(--bg); border-radius: var(--r-lg); border-top: 3px solid var(--navy-mid); box-shadow: var(--shadow-sm); overflow: hidden; }
-    .dept-card__header { background: var(--bg-alt); padding: 16px 18px; border-bottom: 1px solid var(--border-soft); }
-    .dept-card__name { font-size: 0.9rem; font-weight: 800; color: var(--navy); }
-    .dept-card__body { padding: 12px 18px; }
-    .dept-member { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border-soft); }
-    .dept-member:last-child { border-bottom: none; }
-    .dept-member__avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--bg-alt); display: grid; place-items: center; font-size: 0.72rem; color: var(--text-muted); flex-shrink: 0; border: 1px solid var(--border); }
-    .dept-member__name { font-size: 0.82rem; font-weight: 600; font-style: italic; opacity: 0.6; display: block; }
-    .dept-member__role { font-size: 0.72rem; color: var(--text-muted); display: block; }
-
-    .info-box { background: rgba(85,182,232,0.08); border: 1px solid rgba(85,182,232,0.25); border-radius: var(--r-md); padding: 18px 22px; display: flex; align-items: flex-start; gap: 12px; margin-top: 40px; }
-    .info-box i { color: var(--navy-mid); font-size: 1.05rem; flex-shrink: 0; margin-top: 2px; }
-    .info-box p { font-size: 0.88rem; color: var(--text-soft); margin: 0; max-width: none; }
-
-    @media (max-width: 1024px) { .dept-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .dept-grid { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="stylesheet" href="assets/css/struktur.css" />
 </head>
 <body>
   <header class="site-header" id="site-header" data-transparent="false">
@@ -95,34 +58,34 @@
 
     <section class="section" aria-labelledby="orgchart-heading">
       <div class="container">
-        <h2 id="orgchart-heading" style="text-align:center;margin-bottom:48px" data-aos="fade-up">Hierarki Kepengurusan Inti</h2>
+        <h2 id="orgchart-heading" class="org-heading" data-aos="fade-up">Hierarki Kepengurusan Inti</h2>
 
-        <div class="org-wrap" data-aos="fade-up" data-aos-delay="80">
-          <div class="org-chart" role="img" aria-label="Bagan organisasi HIMO Mojokerto Raya 2026/2027">
+        <div class="org-wrap" role="region" aria-label="Bagan organisasi HIMO Mojokerto Raya 2026/2027, geser secara horizontal untuk melihat seluruh bagan" tabindex="0" data-aos="fade-up" data-aos-delay="80">
+          <div class="org-chart">
 
             <!-- L1 Delegasi -->
-            <div class="org-row" style="gap:28px">
+            <div class="org-row org-row--wide">
              <div class="org-card org-card--l2"><div class="org-card__avatar org-card__avatar--sm" aria-hidden="true"><i class="fas fa-users"></i></div><p class="org-card__position">Delegasi Kabupaten Mojokerto</p><p class="org-card__name">Rivaldo Setiawan</p></div>
              <div class="org-card org-card--l2"><div class="org-card__avatar org-card__avatar--sm" aria-hidden="true"><i class="fas fa-users"></i></div><p class="org-card__position">Delegasi Kota Mojokerto</p><p class="org-card__name">M. Roid Nashif</p></div>
             </div>
             <div class="org-connector" aria-hidden="true"></div>
 
             <!-- L2 Ketua -->
-            <div class="org-row" style="gap:28px">
+            <div class="org-row org-row--wide">
               <div class="org-card org-card--l2"><div class="org-card__avatar org-card__avatar--sm" aria-hidden="true"><i class="fas fa-user"></i></div><p class="org-card__position">Ketua Kabupaten Mojokerto</p><p class="org-card__name">Brehnata Suryo K.S</p></div>
               <div class="org-card org-card--l2"><div class="org-card__avatar org-card__avatar--sm" aria-hidden="true"><i class="fas fa-user"></i></div><p class="org-card__position">Ketua Kota Mojokerto</p><p class="org-card__name">Gracia Anggun Zefanya</p></div>
             </div>
             <div class="org-connector" aria-hidden="true"></div>
 
             <!-- L3 Wakil Ketua -->
-            <div class="org-row" style="gap:28px">
+            <div class="org-row org-row--wide">
               <div class="org-card org-card--l3"><div class="org-card__avatar org-card__avatar--sm" aria-hidden="true"><i class="fas fa-user"></i></div><p class="org-card__position">Wakil Ketua Kabupaten</p><p class="org-card__name">Agus Dwi Wicaksono</p></div>
               <div class="org-card org-card--l3"><div class="org-card__avatar org-card__avatar--sm" aria-hidden="true"><i class="fas fa-user"></i></div><p class="org-card__position">Wakil Ketua Kota</p><p class="org-card__name">Shafira</p></div>
             </div>
             <div class="org-connector" aria-hidden="true"></div>
 
             <!-- L4 Sekretaris -->
-            <div class="org-row" style="gap:14px">
+            <div class="org-row org-row--compact">
               <div class="org-card org-card--l4"><div class="org-card__avatar org-card__avatar--sm" aria-hidden="true"><i class="fas fa-user"></i></div><p class="org-card__position">Sekretaris 1 Kabupaten Mojokerto</p><p class="org-card__name">Charity Sidney Putri S.</p></div>
               <div class="org-card org-card--l4"><div class="org-card__avatar org-card__avatar--sm" aria-hidden="true"><i class="fas fa-user"></i></div><p class="org-card__position">Sekretaris 2 Kabupaten Mojokerto</p><p class="org-card__name">Wahyudinata Vidya Agdiansyah</p></div>
               <div class="org-card org-card--l4"><div class="org-card__avatar org-card__avatar--sm" aria-hidden="true"><i class="fas fa-user"></i></div><p class="org-card__position">Sekretaris 1 Kota Mojokerto</p><p class="org-card__name">Zayda Alfareta Purnamasari</p></div>
@@ -130,20 +93,20 @@
             </div>
 
              <!-- L5 Bendahara -->
-            <div class="org-row" style="gap:28px">
+            <div class="org-row org-row--wide">
               <div class="org-card org-card--l3"><div class="org-card__avatar org-card__avatar--sm" aria-hidden="true"><i class="fas fa-user"></i></div><p class="org-card__position">Bendahara Kabupaten Mojokerto</p><p class="org-card__name">Shafira Naila Kurniati</p></div>
-              <div class="org-card org-card--l3"><div class="org-card__avatar org-card__avatar--sm" aria-hidden="true"><i class="fas fa-user"></i></div><p class="org-card__position">bendahara Kota Mojokerto</p><p class="org-card__name">Intana Putri Diandini</p></div>
+              <div class="org-card org-card--l3"><div class="org-card__avatar org-card__avatar--sm" aria-hidden="true"><i class="fas fa-user"></i></div><p class="org-card__position">Bendahara Kota Mojokerto</p><p class="org-card__name">Intana Putri Diandini</p></div>
             </div>
             <div class="org-connector" aria-hidden="true"></div>
           </div>
         </div>
 
         <!-- Departments -->
-        <div style="margin-top:64px">
-          <div style="text-align:center;margin-bottom:36px" data-aos="fade-up">
+        <div class="departments-section">
+          <div class="departments-heading" data-aos="fade-up">
             <span class="section-label">Departemen</span>
             <h2>Tujuh Departemen HIMO</h2>
-            <p style="color:var(--text-soft);text-align:center;margin-inline:auto">Setiap departemen terdiri dari satu kepala departemen dan enam anggota.</p>
+            <p>Daftar pengurus tiap departemen.</p>
           </div>
 
           <div class="dept-grid">
@@ -217,6 +180,8 @@
             </div>
           </div>
 
+          </div>
+          </div>
           <div class="info-box">
             <i class="fas fa-circle-info" aria-hidden="true"></i>
             <p>Data kepengurusan yang tercantum merupakan placeholder dan akan diperbarui melalui dashboard admin setelah verifikasi data resmi pengurus HIMO Mojokerto Raya periode 2026/2027.</p>
