@@ -666,11 +666,13 @@ p { max-width: 68ch; }
 
 /* Empty thumbnail slots stay clearly labeled until HIMO adds the event photo. */
 .majapahit-thumbnail {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 20px;
+  padding: 0;
   color: #704322;
   background: #f7f2e8;
   border: 1px dashed #8d542c;
@@ -698,6 +700,13 @@ p { max-width: 68ch; }
 }
 
 .majapahit-thumbnail--feature { min-height: 260px; }
+
+.majapahit-thumbnail--feature img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 .majapahit-promo__content {
   align-self: center;

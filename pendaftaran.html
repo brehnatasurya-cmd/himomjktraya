@@ -56,12 +56,24 @@
           <p class="daftar-hero__desc">Pilih bidang yang ingin kamu ikuti. Setiap pilihan akan mengarah ke formulir pendaftaran resminya.</p>
         </div>
         <div class="daftar-hero__ornament" aria-hidden="true">
-          <svg viewBox="0 0 240 250" focusable="false">
-            <path d="M24 226V91l18-15V47L82 19l40 28v29l18 15v135M100 226v-94l20-19 20 19v94m0-94 20-19 20 19v94m0-135 18-15V47l40-28 40 28v29l18 15v135" />
-            <path d="M8 226h224M44 76h32m84 0h32M81 47h40m42 0h40M99 157h42m0 0h42" />
-            <path class="daftar-hero__ornament-mark" d="M120 62c-5 21-28 39-28 65 0 19 12 32 28 32s28-13 28-32c0-26-23-44-28-65Zm0 27v57m-18-42c8 7 11 16 11 29m25-29c-8 7-11 16-11 29" />
-          </svg>
-          <span>Ragam karya, satu semangat Nusantara</span>
+          <img src="image/maskot.png" alt="maskot" class="foto-lingkaran">
+          <span>Maskot Nufesmo 2.0</span>
+          <style>
+            .daftar-hero__ornament {
+              display: flex;
+              flex-direction: column; /* Menyusun gambar di atas, teks di bawah */
+              align-items: center;    /* Meluruskan keduanya tepat di tengah horizontal */
+              text-align: center;
+              gap: 10px;              /* Jarak antara gambar dan tulisan */
+            }
+
+            .foto-lingkaran {
+              width: 150px;
+              height: 150px;
+              border-radius: 50%;     /* Gunakan 50% untuk lingkaran penuh (30% jadi kotak tumpul) */
+              object-fit: cover;
+            }
+          </style>
         </div>
       </div>
       <div class="daftar-hero__rule" aria-hidden="true"></div>
