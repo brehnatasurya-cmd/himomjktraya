@@ -80,11 +80,22 @@
 }
 
 .daftar-hero__ornament {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   justify-self: end;
   width: min(100%, 280px);
   padding: 12px;
   color: #e4c27e;
   text-align: center;
+}
+
+.daftar-hero__mascot {
+  display: block;
+  width: min(100%, 220px);
+  height: 280px;
+  object-fit: contain;
 }
 
 .daftar-hero__ornament svg {
@@ -177,12 +188,23 @@
 
 .field-item {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
   align-items: center;
   gap: 18px;
   min-height: 116px;
   padding: 20px 4px;
   border-bottom: 1px solid #cfc3ad;
+}
+
+.field-item__image {
+  display: block;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  border: 1px solid #cfc3ad;
+  border-radius: var(--r-sm);
+  background: #fff;
+  object-fit: cover;
 }
 
 .field-item__number {
@@ -238,6 +260,7 @@ a.field-item__status:hover { color: var(--navy); }
   .daftar-hero h1 { font-size: clamp(2.55rem, 13vw, 3.7rem); }
   .daftar-hero__ornament { width: min(68%, 220px); }
   .daftar-fields { padding: 56px 0; }
-  .field-item { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 18px 0; }
+  .field-item { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 18px 0; }
+  .field-item__image { width: 56px; height: 56px; flex-basis: 56px; }
   .field-item__status { grid-column: 2; max-width: none; text-align: left; }
 }

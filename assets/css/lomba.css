@@ -96,6 +96,15 @@
   padding: 12px;
 }
 
+.lomba-stage__logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
 .lomba-stage::before {
   position: absolute;
   inset: 6% 8% 7%;

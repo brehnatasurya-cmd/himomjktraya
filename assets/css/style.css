@@ -664,7 +664,7 @@ p { max-width: 68ch; }
   flex-shrink: 0;
 }
 
-/* Empty thumbnail slots stay clearly labeled until HIMO adds the event photo. */
+/* Keep poster text intact inside the wide event thumbnail frames. */
 .majapahit-thumbnail {
   position: relative;
   overflow: hidden;
@@ -701,11 +701,13 @@ p { max-width: 68ch; }
 
 .majapahit-thumbnail--feature { min-height: 260px; }
 
-.majapahit-thumbnail--feature img {
+.majapahit-thumbnail--feature img,
+.majapahit-thumbnail--card > img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  padding: 12px;
+  object-fit: contain;
 }
 
 .majapahit-promo__content {
